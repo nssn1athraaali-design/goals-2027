@@ -1,695 +1,715 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مخطوطة 2027 — عذراء علي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أهداف عذراء 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #140E0A;
-      --paper: #F4ECE1;
-      --paper-card: #FAF5EE;
-      --ink: #241913;
-      --muted: #6B5546;
-      --wax: #7B2226;
-      --wax-light: #A13338;
-      --gold: #C69C5B;
-      --gold-soft: rgba(198, 156, 91, 0.25);
+      --bg: #141923;
+      --bg-deep: #0c1017;
+      --surface: #1d2432;
+      --paper: #f7f1e5;
+      --ink: #1d1916;
+      --light-ink: #f2eadc;
+      --muted: #695e53;
+      --copper: #c88a4b;
+      --copper-bright: #e5b277;
+      --teal: #2b6b6c;
+      --plum: #592642;
+      --border: rgba(229, 178, 119, 0.36);
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
 
     body {
-      font-family: 'Amiri', Georgia, serif;
-      background: var(--bg-dark);
-      color: var(--ink);
+      margin: 0;
       min-height: 100vh;
-      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(43, 107, 108, 0.32), transparent 44%),
+        radial-gradient(circle at 86% 22%, rgba(200, 138, 75, 0.22), transparent 46%),
+        linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 100%);
+      color: var(--light-ink);
+      font-family: "Amiri", Georgia, serif;
+      line-height: 1.75;
     }
 
-    #ambientCanvas {
+    .waves {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      height: 105px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+    .waves svg {
+      width: 200%;
+      height: 100%;
+      animation: waveDrift 20s linear infinite;
+    }
+    @keyframes waveDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* طبقة الختم الشمعي الجوزي الفاتح */
+    .seal-overlay {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      background: rgba(12, 16, 23, 0.94);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .seal-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
-
-    #entryOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, #261B14 0%, #0F0A07 100%);
-      color: var(--paper);
+    .seal-box {
       text-align: center;
-      padding: 24px;
-      transition: opacity 1s ease, transform 1s ease, visibility 1s ease;
+      padding: 28px 24px;
+      max-width: 420px;
     }
-
-    #entryOverlay.opened {
-      opacity: 0;
-      transform: scale(1.06);
-      visibility: hidden;
-    }
-
-    .entry-en {
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-
-    .entry-title {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 400;
-      margin-bottom: 8px;
-    }
-
-    .entry-sub {
-      color: rgba(244, 236, 225, 0.65);
-      font-size: 1.15rem;
-      font-style: italic;
-      margin-bottom: 38px;
-    }
-
-    .wax-btn {
-      width: 112px;
-      height: 112px;
+    .wax-seal {
+      width: 138px;
+      height: 138px;
+      margin: 0 auto 18px;
       border-radius: 50%;
-      border: 2px solid rgba(198, 156, 91, 0.55);
-      background: radial-gradient(circle at 32% 30%, var(--wax-light), var(--wax) 65%, #4A1114 100%);
-      color: #F6DFB8;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      letter-spacing: 2px;
+      border: 2.5px solid #edd0a1;
+      background: radial-gradient(circle at 30% 25%, #dfb585, #c99c6b 62%, #8e6137);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6), inset 0 2px 12px rgba(255, 243, 220, 0.35);
+      color: #2b1b0e;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.15rem;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 2px 10px rgba(255, 220, 180, 0.28);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-      animation: pulseSeal 2.8s infinite ease-in-out;
+      transition: transform 0.25s ease;
     }
-
-    .wax-btn:hover {
-      transform: scale(1.08);
-      box-shadow: 0 22px 50px rgba(123, 34, 38, 0.55), inset 0 2px 12px rgba(255, 230, 195, 0.45);
+    .wax-seal:hover { transform: scale(1.06); }
+    .seal-title {
+      margin: 0 0 6px;
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: 1.6rem;
+      color: var(--copper-bright);
     }
+    .seal-hint { margin: 0; color: #d8cbb8; font-size: 1.05rem; }
 
-    .wax-hint {
-      margin-top: 18px;
-      font-size: 0.95rem;
-      color: var(--gold);
-      opacity: 0.85;
-    }
-
-    @keyframes pulseSeal {
-      0%, 100% { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(198, 156, 91, 0.25); }
-      50% { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 0 16px rgba(198, 156, 91, 0); }
-    }
-
-    .manuscript {
+    .container {
       position: relative;
-      z-index: 2;
-      max-width: 980px;
-      margin: 40px auto 70px;
-      padding: 44px 32px;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(198, 156, 91, 0.14), transparent 40%),
-        radial-gradient(circle at 88% 92%, rgba(123, 34, 38, 0.08), transparent 42%),
-        var(--paper);
-      border-radius: 18px;
-      border: 1px solid rgba(198, 156, 91, 0.42);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 16px 115px;
     }
 
-    .topbar {
+    header.hero {
+      position: relative;
+      text-align: center;
+      padding: 34px 22px 28px;
+      margin-bottom: 20px;
+      background: linear-gradient(145deg, rgba(29, 36, 50, 0.96), rgba(20, 25, 35, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 28px 8px 28px 8px;
+      box-shadow: var(--shadow);
+    }
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(200, 138, 75, 0.22);
+      border-radius: 22px 4px 22px 4px;
+      pointer-events: none;
+    }
+    h1.title {
+      margin: 0;
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: clamp(1.95rem, 6vw, 3.2rem);
+      color: var(--copper-bright);
+    }
+    .hero-quote {
+      margin: 10px auto 0;
+      font-size: 1.26rem;
+      color: var(--light-ink);
+    }
+    .hero-en {
+      margin: 4px auto 18px;
+      direction: ltr;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      color: #8fd3d4;
+    }
+
+    .controls {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      background: rgba(247, 241, 229, 0.08);
+      color: var(--copper-bright);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 18px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover, .btn.active {
+      background: var(--copper);
+      color: var(--bg-deep);
+      border-color: var(--copper-bright);
+    }
+
+    .folio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--gold-soft);
-      margin-bottom: 30px;
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      background: rgba(29, 36, 50, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: #d8cbb8;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.is-active {
+      background: rgba(43, 107, 108, 0.45);
+      color: var(--copper-bright);
+      border-color: var(--copper);
     }
 
-    .brand-en {
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: 3px;
-      font-size: 0.95rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .audio-btn {
+    .sunflower-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 16px;
+      padding: 4px 12px 4px 6px;
+      background: var(--paper);
+      border: 1.5px solid var(--copper);
       border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: transparent;
-      color: var(--ink);
-      font-family: 'Amiri', serif;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      flex-shrink: 0;
     }
-
-    .audio-btn.playing, .audio-btn:hover {
-      background: var(--wax);
-      border-color: var(--wax);
-      color: #FFF6E9;
+    .sunflower-svg {
+      width: 32px;
+      height: 32px;
+      transform-origin: center;
+      transition: transform 0.45s ease;
     }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 36px;
+    .sunflower-petal {
+      fill: #ead9bc;
+      stroke: var(--copper);
+      stroke-width: 1.1;
+      transition: fill 0.3s ease;
     }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.25;
-      color: var(--ink);
-    }
-
-    .hero-quote {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 1.15rem;
-      border-right: 3px solid var(--gold);
-      padding-right: 14px;
-    }
-
-    .hero-quote em {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
+    .sunflower-petal.is-lit { fill: var(--copper); }
+    .sunflower-center { fill: var(--plum); }
+    .sunflower-pct {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
       font-size: 1.05rem;
-      color: var(--wax);
-      margin-top: 4px;
-      direction: ltr;
-      text-align: right;
-    }
-
-    .ring-box {
-      position: relative;
-      width: 124px;
-      height: 124px;
-      display: grid;
-      place-items: center;
-    }
-
-    .ring-box svg {
-      transform: rotate(-90deg);
-      width: 124px;
-      height: 124px;
-    }
-
-    .ring-bg { fill: none; stroke: rgba(107, 85, 70, 0.16); stroke-width: 7; }
-    .ring-fg {
-      fill: none;
-      stroke: var(--wax);
-      stroke-width: 7;
-      stroke-linecap: round;
-      stroke-dasharray: 326.7;
-      stroke-dashoffset: 326.7;
-      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ring-label {
-      position: absolute;
+      color: var(--teal);
+      min-width: 38px;
       text-align: center;
-      line-height: 1.1;
     }
 
-    .ring-label strong { font-size: 1.6rem; color: var(--wax); display: block; }
-    .ring-label span { font-size: 0.85rem; color: var(--muted); }
-
-    .grid {
+    .layout {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1.35fr 0.85fr;
       gap: 20px;
-      margin-bottom: 24px;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
     }
 
-    .card {
-      background: var(--paper-card);
-      border: 1px solid rgba(107, 85, 70, 0.18);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 12px 30px rgba(36, 25, 19, 0.05);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+    .chapters { display: grid; gap: 18px; }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 36px rgba(36, 25, 19, 0.09);
+    .folio-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid #d9c5a5;
+      border-radius: 8px 26px 8px 26px;
+      padding: 20px 20px 22px;
+      box-shadow: var(--shadow);
     }
+    .folio-card.is-hidden { display: none; }
 
-    .card-head {
+    .folio-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+      align-items: baseline;
+      gap: 8px;
       padding-bottom: 10px;
-      border-bottom: 1px dashed var(--gold-soft);
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(43, 107, 108, 0.45);
+    }
+    .folio-head h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      color: var(--plum);
+    }
+    .folio-tag {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--teal);
     }
 
-    .card-head h2 { font-size: 1.35rem; color: var(--wax); }
-    .card-head small {
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      text-transform: uppercase;
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 11px;
     }
-
-    .task {
+    .task-item {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      padding: 9px 10px;
-      border-radius: 10px;
+      gap: 12px;
       cursor: pointer;
-      transition: background 0.25s ease;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
+      user-select: none;
+      padding: 4px 0;
+    }
+    .circle-check {
+      width: 25px;
+      height: 25px;
+      margin-top: 2px;
+      border-radius: 50%;
+      border: 2px solid var(--copper);
+      background: #fffaf0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--paper);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .task-item.is-done .circle-check {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .task-item.is-done .task-text {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--plum);
     }
 
-    .task:hover { background: rgba(198, 156, 91, 0.13); }
-    .task input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--wax); cursor: pointer; }
-    .task.done span { text-decoration: line-through; opacity: 0.5; }
+    .side-stack { display: grid; gap: 18px; }
 
-    .timer-display {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3.1rem;
-      font-weight: 600;
+    .timer-card {
+      background: linear-gradient(160deg, #212c3d 0%, #151c28 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px 8px 26px 8px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
       text-align: center;
-      color: var(--ink);
-      letter-spacing: 3px;
-      margin: 8px 0 16px;
     }
-
+    .timer-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      color: var(--copper-bright);
+    }
+    .timer-display {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.8rem, 9vw, 3.5rem);
+      font-weight: 600;
+      color: #fff6e5;
+      margin: 4px 0 14px;
+    }
     .timer-actions {
       display: flex;
-      justify-content: center;
-      gap: 10px;
       flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 7px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--wax);
-      background: var(--wax);
-      color: #FFF7EC;
-      font-family: 'Amiri', serif;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .btn:hover { background: var(--wax-light); }
-    .btn.outline { background: transparent; color: var(--wax); }
-    .btn.outline:hover { background: rgba(123, 34, 38, 0.08); }
-
-    .tawakkul-section { margin: 34px 0 28px; }
-    .section-title {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .section-title h2 { font-size: 1.6rem; color: var(--wax); }
-    .section-title p { color: var(--muted); font-size: 1rem; }
-
-    .flip-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .flip-card {
-      perspective: 1000px;
-      height: 158px;
-      cursor: pointer;
-    }
-
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-
-    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-
-    .flip-front, .flip-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
+      gap: 8px;
     }
 
-    .flip-front {
-      background: linear-gradient(160deg, #2B1F17, #1A120D);
-      color: #F6DFB8;
-      border: 1px solid rgba(198, 156, 91, 0.55);
-    }
-
-    .flip-front .num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .flip-front span { font-size: 1.2rem; }
-    .flip-front small { font-size: 0.85rem; opacity: 0.65; margin-top: 6px; }
-
-    .flip-back {
-      background: #FFFDF8;
+    .journal-card {
+      background: var(--paper);
       color: var(--ink);
-      border: 1px dashed var(--gold);
-      transform: rotateY(180deg);
-      font-size: 1.05rem;
-      line-height: 1.6;
+      border: 1.5px solid #d9c5a5;
+      border-radius: 26px 8px 26px 8px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
     }
-
-    .note-box {
+    .journal-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.32rem;
+      color: var(--plum);
+    }
+    textarea {
       width: 100%;
-      min-height: 92px;
-      border: 1px solid rgba(107, 85, 70, 0.28);
+      min-height: 135px;
+      padding: 12px;
+      border: 1px solid #cdb898;
       border-radius: 12px;
-      padding: 14px;
-      font-family: 'Amiri', serif;
-      font-size: 1.08rem;
-      background: #FFFDF9;
+      background: #fffdf8;
       color: var(--ink);
+      font-family: inherit;
+      font-size: 1.04rem;
       resize: vertical;
     }
-
-    footer {
-      text-align: center;
-      margin-top: 26px;
+    .journal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
       color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .hero-quote { border-right: none; padding-right: 0; }
-      .hero-quote em { text-align: center; }
-      .ring-box { margin: 0 auto; }
-      .grid, .flip-grid { grid-template-columns: 1fr; }
-      .manuscript { margin: 16px; padding: 26px 18px; }
+      font-size: 0.94rem;
     }
   </style>
 </head>
 <body>
-
-  <canvas id="ambientCanvas"></canvas>
-
-  <div id="entryOverlay">
-    <div class="entry-en">Chronicle of 2027 &middot; Athraa Ali</div>
-    <h1 class="entry-title">مخطوطة الأهداف واليقين</h1>
-    <p class="entry-sub">«بين سعي الإنسان الجميل، وتدبير ربّ العالمين»</p>
-    <button type="button" class="wax-btn" id="openSealBtn">2027</button>
-    <div class="wax-hint">اضغطي على الختم الشمعي لفتح المخطوطة</div>
+  <div class="seal-overlay" id="sealOverlay">
+    <div class="seal-box">
+      <button class="wax-seal" id="breakSealBtn" type="button" aria-label="كسر الختم وفتح أهداف عذراء 2027">2027</button>
+      <p class="seal-title">أهداف عذراء 2027</p>
+      <p class="seal-hint">اكسر الختم لفتح الواجهة والأدب واللغة الإنجليزية</p>
+    </div>
   </div>
 
-  <main class="manuscript">
-    <div class="topbar">
-      <span class="brand-en">A.A &middot; Interactive Manuscript 2027</span>
-      <button type="button" class="audio-btn" id="audioToggle">♪ تشغيل نغم البيانو</button>
-    </div>
-
+  <main class="container" id="mainApp">
     <header class="hero">
-      <div>
-        <h1>عام 2027 — نسخة عذراء الخاصة</h1>
-        <div class="hero-quote">
-          «أبذل سعيي بهدوء وعمق، وأترك ما فوق طاقتي للّطيف الخبير.»
-          <em>“To be, or not to be” — I choose to create, learn, and trust.</em>
-        </div>
-      </div>
-
-      <div class="ring-box">
-        <svg viewBox="0 0 120 120">
-          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
-        </svg>
-        <div class="ring-label">
-          <strong id="pctText">0%</strong>
-          <span>إنجاز اليوم</span>
-        </div>
+      <h1 class="title">أهداف عذراء 2027</h1>
+      <p class="hero-quote">أبذل ما بوسعي والبقية أتركه للخبير اللطيف</p>
+      <p class="hero-en">“To be, or not to be” — I choose to create, learn, and trust.</p>
+      <div class="controls">
+        <button class="btn" id="pianoBtn" type="button">تشغيل نغم البيانو</button>
+        <button class="btn" id="resetChecksBtn" type="button">إعادة ضبط اليوم</button>
       </div>
     </header>
 
-    <section class="grid">
-      <article class="card">
-        <div class="card-head">
-          <h2>الجانب الروحاني</h2>
-          <small>Spirit</small>
-        </div>
-        <label class="task"><input type="checkbox" data-id="quran"><span>ورد القرآن الكريم (صفحة أو صفحتين بتركيز)</span></label>
-        <label class="task"><input type="checkbox" data-id="prayer"><span>الصلوات الخمس في وقتها بطمأنينة</span></label>
-        <label class="task"><input type="checkbox" data-id="dua"><span>أذكار الصباح والمساء والأدعية الخاصة</span></label>
-      </article>
+    <div class="folio-bar">
+      <div class="tabs" role="tablist" aria-label="فصول الأهداف">
+        <button class="tab-btn is-active" type="button" data-tab="all">كل الفصول</button>
+        <button class="tab-btn" type="button" data-tab="spirit">الروح</button>
+        <button class="tab-btn" type="button" data-tab="lit">الأدب واللغة الإنجليزية</button>
+        <button class="tab-btn" type="button" data-tab="craft">البرمجة</button>
+      </div>
 
-      <article class="card">
-        <div class="card-head">
-          <h2>الأدب واللغة الإنجليزية</h2>
-          <small>Literature · 1.5h</small>
-        </div>
-        <label class="task"><input type="checkbox" data-id="eng-deep"><span>ساعة ونص قراءة أو استماع وتدريب إنجليزي مركّز</span></label>
-        <label class="task"><input type="checkbox" data-id="eng-vocab"><span>حفظ اقتباس أو مفردات جديدة من نص أو فيلم</span></label>
-        <label class="task"><input type="checkbox" data-id="eng-movie"><span>فيلم أجنبي نهاية الأسبوع (ترجمة إنجليزية)</span></label>
-      </article>
+      <div class="sunflower-badge" aria-label="نسبة الإنجاز اليومي">
+        <svg class="sunflower-svg" id="sunflowerSvg" viewBox="0 0 64 64" aria-hidden="true">
+          <g id="sunflowerPetals">
+            <ellipse class="sunflower-petal" cx="32" cy="10" rx="5.5" ry="9" />
+            <ellipse class="sunflower-petal" cx="32" cy="10" rx="5.5" ry="9" transform="rotate(45 32 32)" />
+            <ellipse class="sunflower-petal" cx="32" cy="10" rx="5.5" ry="9" transform="rotate(90 32 32)" />
+            <ellipse class="sunflower-petal" cx="32" cy="10" rx="5.5" ry="9" transform="rotate(135 32 32)" />
+            <ellipse class="sunflower-petal" cx="32" cy="10" rx="5.5" ry="9" transform="rotate(180 32 32)" />
+            <ellipse class="sunflower-petal" cx="32" cy="10" rx="5.5" ry="9" transform="rotate(225 32 32)" />
+            <ellipse class="sunflower-petal" cx="32" cy="10" rx="5.5" ry="9" transform="rotate(270 32 32)" />
+            <ellipse class="sunflower-petal" cx="32" cy="10" rx="5.5" ry="9" transform="rotate(315 32 32)" />
+          </g>
+          <circle class="sunflower-center" cx="32" cy="32" r="11" />
+          <circle cx="32" cy="32" r="7.5" fill="none" stroke="#f7f1e5" stroke-width="1.2" stroke-dasharray="2 2" />
+        </svg>
+        <span class="sunflower-pct" id="progressText">0%</span>
+      </div>
+    </div>
 
-      <article class="card">
-        <div class="card-head">
-          <h2>البرمجة وبناء المشاريع</h2>
-          <small>Craft · 45m</small>
-        </div>
-        <label class="task"><input type="checkbox" data-id="code-daily"><span>45 دقيقة تطبيق عملي (HTML / CSS / JS)</span></label>
-        <label class="task"><input type="checkbox" data-id="code-project"><span>لمسة فنية أو ميزة جديدة في مشروعي التفاعلي</span></label>
-        <label class="task"><input type="checkbox" data-id="code-push"><span>رفع التحديث على GitHub Pages</span></label>
-      </article>
+    <section class="layout" aria-label="لوحة الأهداف">
+      <div class="chapters">
+        <article class="folio-card" data-chapter="spirit">
+          <div class="folio-head">
+            <h2>خلوة الروح</h2>
+            <span class="folio-tag">FOLIO I · SPIRIT</span>
+          </div>
+          <ul class="checklist">
+            <li>
+              <div class="task-item" data-key="quran_recitation" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="circle-check" aria-hidden="true">✓</span>
+                <span class="task-text">تلاوة القرآن الكريم (صفحة أو صفحتين بتركيز)</span>
+              </div>
+            </li>
+            <li>
+              <div class="task-item" data-key="prayers" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="circle-check" aria-hidden="true">✓</span>
+                <span class="task-text">الصلوات الخمس في وقتها بطمأنينة</span>
+              </div>
+            </li>
+            <li>
+              <div class="task-item" data-key="adhkar" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="circle-check" aria-hidden="true">✓</span>
+                <span class="task-text">أذكار الصباح والمساء والأدعية الخاصة</span>
+              </div>
+            </li>
+          </ul>
+        </article>
 
-      <article class="card">
-        <div class="card-head">
+        <article class="folio-card" data-chapter="lit">
+          <div class="folio-head">
+            <h2>الأدب واللغة الإنجليزية</h2>
+            <span class="folio-tag">FOLIO II · LITERATURE</span>
+          </div>
+          <ul class="checklist">
+            <li>
+              <div class="task-item" data-key="reading" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="circle-check" aria-hidden="true">✓</span>
+                <span class="task-text">ساعة ونص قراءة أو استماع وتدريب إنجليزي مركّز</span>
+              </div>
+            </li>
+            <li>
+              <div class="task-item" data-key="vocab" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="circle-check" aria-hidden="true">✓</span>
+                <span class="task-text">حفظ اقتباس أو مفردات جديدة من نص أو فيلم</span>
+              </div>
+            </li>
+            <li>
+              <div class="task-item" data-key="film" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="circle-check" aria-hidden="true">✓</span>
+                <span class="task-text">فيلم أجنبي نهاية الأسبوع (ترجمة إنجليزية)</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="folio-card" data-chapter="craft">
+          <div class="folio-head">
+            <h2>ورشة الشيفرة والمشاريع</h2>
+            <span class="folio-tag">FOLIO III · CRAFT</span>
+          </div>
+          <ul class="checklist">
+            <li>
+              <div class="task-item" data-key="coding" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="circle-check" aria-hidden="true">✓</span>
+                <span class="task-text">45 دقيقة تطبيق عملي (HTML / CSS / JS)</span>
+              </div>
+            </li>
+            <li>
+              <div class="task-item" data-key="feature" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="circle-check" aria-hidden="true">✓</span>
+                <span class="task-text">لمسة فنية أو ميزة جديدة في مشروعي التفاعلي</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="side-stack">
+        <article class="timer-card">
           <h2>مؤقت التركيز العميق</h2>
-          <small>Focus</small>
-        </div>
-        <div class="timer-display" id="timerDisplay">25:00</div>
-        <div class="timer-actions">
-          <button type="button" class="btn" id="startTimerBtn">ابدئي الجلسة</button>
-          <button type="button" class="btn outline" id="resetTimerBtn">إعادة</button>
-        </div>
-      </article>
-    </section>
-
-    <section class="tawakkul-section">
-      <div class="section-title">
-        <h2>الثلاثي الذي على ربّ العباد</h2>
-        <p>اضغطي على كل بطاقة لتُقلب وتكشف رسالتها</p>
-      </div>
-      <div class="flip-grid">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="num">I</div><span>الوظيفة والرزق</span><small>اضغطي للقلب</small></div>
-            <div class="flip-back">أطوّر مهاراتي بشغف وهدوء، والمكان الذي يليق بي سيأتي في توقيته الأجمل.</div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-actions">
+            <button class="btn" id="startTimerBtn" type="button">ابدأ</button>
+            <button class="btn" id="pauseTimerBtn" type="button">إيقاف</button>
+            <button class="btn" id="resetTimerBtn" type="button">إعادة</button>
           </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="num">II</div><span>المستقبل والفرص المفاجئة</span><small>اضغطي للقلب</small></div>
-            <div class="flip-back">أبواب تُفتح من حيث لا أحتسب، ومسارات تنضج وتقودني للأجمل.</div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="num">III</div><span>السكينة والستر وحسن التدبير</span><small>اضغطي للقلب</small></div>
-            <div class="flip-back">راحة بال تحفظني، وتوفيق يبارك خطواتي في كل تفصيل.</div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>هامش المخطوطة — اقتباس أو إنجاز اليوم</h2>
-        <small>Daily Margin</small>
-      </div>
-      <textarea class="note-box" id="dailyNote" placeholder="اكتبي جملة أعجبتج من فيلم، أو سطر كود أتقنتيه اليوم..."></textarea>
+        <section class="journal-card" aria-label="دفتر الحبر">
+          <h2>دفتر الحبر والخواطر</h2>
+          <textarea id="quoteInput" placeholder="اكتب اقتباساً أو خاطرة لليوم..."></textarea>
+          <div class="journal-meta">
+            <span id="saveStatus">يُحفظ تلقائياً</span>
+            <button class="btn" id="clearQuoteBtn" type="button">مسح</button>
+          </div>
+        </section>
+      </aside>
     </section>
-
-    <footer>
-      <button type="button" class="btn outline" id="resetAllBtn">إعادة تصفير علامات اليوم</button>
-    </footer>
   </main>
 
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#2b6b6c" fill-opacity="0.35" d="M0,64 C180,115 360,10 540,64 C720,118 900,14 1080,64 C1260,112 1380,45 1440,64 L1440,120 L0,120 Z"></path>
+      <path fill="#c88a4b" fill-opacity="0.28" d="M0,84 C200,35 380,112 580,74 C780,36 960,105 1160,72 C1310,48 1390,82 1440,84 L1440,120 L0,120 Z"></path>
+    </svg>
+  </div>
+
   <script>
-    const canvas = document.getElementById('ambientCanvas');
-    const ctx = canvas.getContext('2d');
-    let w, h, particles = [];
+    const STORAGE_PREFIX = "athraa_goals_2027_midnight_v10_";
 
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+    const sealOverlay = document.getElementById("sealOverlay");
+    const breakSealBtn = document.getElementById("breakSealBtn");
+    function unlockApp() {
+      sealOverlay.classList.add("is-hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
-    window.addEventListener('resize', resize);
-    resize();
-
-    for (let i = 0; i < 42; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 2 + 0.6,
-        vy: Math.random() * 0.35 + 0.12,
-        vx: (Math.random() - 0.5) * 0.25,
-        a: Math.random() * 0.5 + 0.2
-      });
-    }
-
-    function drawAmbient() {
-      ctx.clearRect(0, 0, w, h);
-      particles.forEach(p => {
-        p.y -= p.vy;
-        p.x += p.vx;
-        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(198, 156, 91, ${p.a})`;
-        ctx.fill();
-      });
-      requestAnimationFrame(drawAmbient);
-    }
-    drawAmbient();
-
-    const entry = document.getElementById('entryOverlay');
-    document.getElementById('openSealBtn').addEventListener('click', () => {
-      entry.classList.add('opened');
+    breakSealBtn.addEventListener("click", unlockApp);
+    sealOverlay.addEventListener("click", (e) => {
+      if (e.target === sealOverlay) unlockApp();
     });
 
-    let audioCtx = null, audioInterval = null, isPlaying = false;
-    const notes = [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66];
-    let noteIdx = 0;
-    const audioBtn = document.getElementById('audioToggle');
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const folioCards = document.querySelectorAll(".folio-card");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        folioCards.forEach((card) => {
+          card.classList.toggle("is-hidden", tab !== "all" && card.dataset.chapter !== tab);
+        });
+      });
+    });
 
-    function playNote() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let audioCtx = null;
+    let pianoTimer = null;
+    const pianoBtn = document.getElementById("pianoBtn");
+    const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 392.0, 329.63];
+    let noteIndex = 0;
+
+    function playSoftNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[noteIdx % notes.length];
-      noteIdx++;
-      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.12);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 2.3);
+      osc.start(now);
+      osc.stop(now + 2.3);
     }
 
-    audioBtn.addEventListener('click', () => {
-      if (!isPlaying) {
-        isPlaying = true;
-        playNote();
-        audioInterval = setInterval(playNote, 1300);
-        audioBtn.classList.add('playing');
-        audioBtn.textContent = '❚❚ إيقاف نغم البيانو';
-      } else {
-        isPlaying = false;
-        clearInterval(audioInterval);
-        audioBtn.classList.remove('playing');
-        audioBtn.textContent = '♪ تشغيل نغم البيانو';
+    pianoBtn.addEventListener("click", () => {
+      if (pianoTimer) {
+        clearInterval(pianoTimer);
+        pianoTimer = null;
+        pianoBtn.textContent = "تشغيل نغم البيانو";
+        pianoBtn.classList.remove("active");
+        return;
       }
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      audioCtx.resume();
+      playSoftNote(notes[noteIndex % notes.length]);
+      noteIndex++;
+      pianoTimer = setInterval(() => {
+        playSoftNote(notes[noteIndex % notes.length]);
+        noteIndex++;
+      }, 2400);
+      pianoBtn.textContent = "إيقاف البيانو";
+      pianoBtn.classList.add("active");
     });
 
-    const checks = document.querySelectorAll('input[type="checkbox"][data-id]');
-    const ringFg = document.getElementById('ringFg');
-    const pctText = document.getElementById('pctText');
-    const CIRC = 2 * Math.PI * 52;
+    const taskItems = document.querySelectorAll(".task-item");
+    const savedChecks = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "checks") || "{}");
+    const petals = document.querySelectorAll(".sunflower-petal");
+    const sunflowerSvg = document.getElementById("sunflowerSvg");
+    const progressText = document.getElementById("progressText");
 
     function updateProgress() {
-      let done = 0;
-      checks.forEach(c => {
-        c.closest('.task').classList.toggle('done', c.checked);
-        if (c.checked) done++;
-      });
-      const pct = Math.round((done / checks.length) * 100);
-      ringFg.style.strokeDashoffset = CIRC - (pct / 100) * CIRC;
-      pctText.textContent = pct + '%';
+      const total = taskItems.length;
+      const done = document.querySelectorAll(".task-item.is-done").length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const litPetals = total ? Math.round((done / total) * petals.length) : 0;
+      petals.forEach((p, idx) => p.classList.toggle("is-lit", idx < litPetals));
+      sunflowerSvg.style.transform = `rotate(${Math.round((pct / 100) * 180)}deg)`;
+      progressText.textContent = `${pct}%`;
     }
 
-    checks.forEach(c => {
-      if (localStorage.getItem('m2027_' + c.dataset.id) === '1') c.checked = true;
-      c.addEventListener('change', () => {
-        localStorage.setItem('m2027_' + c.dataset.id, c.checked ? '1' : '0');
-        updateProgress();
-      });
-    });
-
-    const noteBox = document.getElementById('dailyNote');
-    noteBox.value = localStorage.getItem('m2027_note') || '';
-    noteBox.addEventListener('input', () => localStorage.setItem('m2027_note', noteBox.value));
-
-    document.getElementById('resetAllBtn').addEventListener('click', () => {
-      checks.forEach(c => {
-        c.checked = false;
-        localStorage.removeItem('m2027_' + c.dataset.id);
-      });
+    function toggleItem(item) {
+      const key = item.dataset.key;
+      const done = !item.classList.contains("is-done");
+      item.classList.toggle("is-done", done);
+      item.setAttribute("aria-checked", String(done));
+      savedChecks[key] = done;
+      localStorage.setItem(STORAGE_PREFIX + "checks", JSON.stringify(savedChecks));
       updateProgress();
+    }
+
+    taskItems.forEach((item) => {
+      const isDone = Boolean(savedChecks[item.dataset.key]);
+      item.classList.toggle("is-done", isDone);
+      item.setAttribute("aria-checked", String(isDone));
+      item.addEventListener("click", () => toggleItem(item));
+      item.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          toggleItem(item);
+        }
+      });
     });
     updateProgress();
 
-    let seconds = 25 * 60, timerId = null;
-    const display = document.getElementById('timerDisplay');
-    const startBtn = document.getElementById('startTimerBtn');
-
-    function renderTime() {
-      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-      const s = String(seconds % 60).padStart(2, '0');
-      display.textContent = `${m}:${s}`;
-    }
-
-    startBtn.addEventListener('click', () => {
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-        startBtn.textContent = 'متابعة';
-      } else {
-        startBtn.textContent = 'إيقاف مؤقت';
-        timerId = setInterval(() => {
-          if (seconds > 0) { seconds--; renderTime(); }
-          else { clearInterval(timerId); timerId = null; startBtn.textContent = 'انتهت الجلسة!'; }
-        }, 1000);
-      }
+    document.getElementById("resetChecksBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_PREFIX + "checks");
+      Object.keys(savedChecks).forEach((k) => delete savedChecks[k]);
+      taskItems.forEach((item) => {
+        item.classList.remove("is-done");
+        item.setAttribute("aria-checked", "false");
+      });
+      updateProgress();
     });
 
-    document.getElementById('resetTimerBtn').addEventListener('click', () => {
-      clearInterval(timerId);
-      timerId = null;
-      seconds = 25 * 60;
-      renderTime();
-      startBtn.textContent = 'ابدئي الجلسة';
+    let remainingSeconds = 25 * 60;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    function renderTimer() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const secs = String(remainingSeconds % 60).padStart(2, "0");
+      timerDisplay.textContent = `${mins}:${secs}`;
+    }
+
+    document.getElementById("startTimerBtn").addEventListener("click", () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }, 1000);
+    });
+    document.getElementById("pauseTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    });
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remainingSeconds = 25 * 60;
+      renderTimer();
+    });
+
+    const quoteInput = document.getElementById("quoteInput");
+    const saveStatus = document.getElementById("saveStatus");
+    quoteInput.value = localStorage.getItem(STORAGE_PREFIX + "quote") || "";
+    quoteInput.addEventListener("input", () => {
+      localStorage.setItem(STORAGE_PREFIX + "quote", quoteInput.value);
+      saveStatus.textContent = "تم الحفظ";
+    });
+    document.getElementById("clearQuoteBtn").addEventListener("click", () => {
+      quoteInput.value = "";
+      localStorage.removeItem(STORAGE_PREFIX + "quote");
+      saveStatus.textContent = "تم المسح";
     });
   </script>
 </body>
